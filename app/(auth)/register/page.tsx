@@ -55,7 +55,6 @@ export default function RegisterPage() {
     >
       <AuthCard
         icon={Zap}
-        eyebrow={inviteToken ? "You have been invited" : "Create your account"}
         title={inviteToken ? "Join the team" : "Start creating together"}
         description={
           inviteToken

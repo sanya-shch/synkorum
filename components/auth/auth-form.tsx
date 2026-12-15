@@ -113,7 +113,7 @@ export const AuthSubmit = ({ pending, children }: { pending: boolean; children: 
   <button
     type="submit"
     disabled={pending}
-    className="inline-flex h-12 w-full cursor-pointer items-center justify-center gap-x-2 rounded-xl bg-black text-[15px] font-semibold text-white shadow-sm transition hover:bg-black/85 focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none disabled:cursor-not-allowed disabled:opacity-70 dark:bg-white dark:text-black dark:hover:bg-white/85"
+    className="inline-flex h-12 w-full cursor-pointer items-center justify-center gap-x-2 rounded-xl bg-primary text-[15px] font-semibold text-primary-foreground transition hover:bg-primary/90 focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none disabled:cursor-not-allowed disabled:opacity-70 dark:bg-white dark:text-black dark:hover:bg-white/85"
   >
     {pending && <Loader2 aria-hidden className="size-4 animate-spin" />}
     {children}

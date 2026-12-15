@@ -77,7 +77,6 @@ describe("login page", () => {
     const html = render(createElement(LoginPage));
 
     for (const text of [
-      "Welcome back",
       "Sign in to your workspace",
       "Pick up where your team left off and keep ideas moving.",
       "A shared canvas for better thinking",
@@ -101,7 +100,6 @@ describe("register page", () => {
     const html = render(createElement(RegisterPage));
 
     for (const text of [
-      "Create your account",
       "Start creating together",
       "Set up your Synkorum account and make room for your next great idea.",
       "Bring ideas to life, together",

@@ -5,7 +5,7 @@ import { ToolbarSkeleton } from "./toolbar";
 
 export const Loading = () => {
   return (
-    <main className="relative flex h-full w-full touch-none items-center justify-center bg-canvas">
+    <main className="relative flex h-dvh w-full touch-none items-center justify-center bg-canvas">
       <Loader className="h-6 w-6 animate-spin text-muted-foreground" />
 
       <InfoSkeleton />

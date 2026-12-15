@@ -103,7 +103,7 @@ export const Avatar = ({ letter, className }: { letter: string; className?: stri
 );
 
 const WindowChrome = ({ title, children }: { title: string; children: React.ReactNode }) => (
-  <div className="overflow-hidden rounded-2xl border bg-card shadow-xl shadow-primary/10">
+  <div className="overflow-hidden rounded-2xl border bg-card paper">
     <div className="flex items-center gap-x-2 border-b px-4 py-2.5">
       <span className="size-2.5 rounded-full bg-rose-400" />
       <span className="size-2.5 rounded-full bg-amber-300" />
@@ -138,41 +138,41 @@ export const HeroBoard = () => (
           title="Improve onboarding"
           body="Make first steps clear."
           rotate={-4}
-          className="absolute left-[16%] top-[14%] w-32"
+          className="absolute left-[16%] top-[14%] w-32 anim-float"
         />
         <Note
           title="User feedback"
           body="Clarify sharing access."
           tone="periwinkle"
           rotate={3}
-          className="absolute left-[50%] top-[8%] w-32"
+          className="absolute left-[50%] top-[8%] w-32 anim-float [animation-delay:-2s]"
         />
         <Note
           title="Launch strategy"
           rotate={-2}
-          className="absolute right-[4%] top-[34%] hidden w-28 sm:block"
+          className="absolute right-[4%] top-[34%] hidden w-28 sm:block anim-float [animation-delay:-4s]"
         />
 
         <div className="absolute bottom-[12%] left-[12%] flex items-center gap-x-2 sm:gap-x-3">
           <FlowNode caption="Research" label="Find patterns" />
           <span className="h-0.5 w-4 bg-primary sm:w-6" />
-          <DiamondNode label="Decide" />
+          <DiamondNode label="Decide" className="anim-node" />
           <span className="h-0.5 w-4 bg-primary sm:w-6" />
           <FlowNode caption="Next" label="Test together" />
         </div>
 
-        <Cursor name="Maya" className="left-[44%] top-[44%]" />
+        <Cursor name="Maya" className="left-[44%] top-[44%] anim-cursor" />
         <span className="absolute bottom-3 right-3 rounded-lg border bg-white px-2 py-1 text-[10px] font-medium text-muted-foreground shadow-sm">
           100%
         </span>
       </div>
     </WindowChrome>
 
-    <div className="absolute -right-2 -top-4 hidden rounded-xl border bg-white px-3.5 py-2.5 shadow-lg sm:block">
+    <div className="absolute -right-2 -top-4 hidden rounded-xl border bg-white px-3.5 py-2.5 shadow-lg sm:block anim-float [animation-delay:-1s]">
       <p className="text-xs font-semibold">Infinite canvas</p>
       <p className="text-[11px] text-muted-foreground">Make room for every idea.</p>
     </div>
-    <div className="absolute -bottom-5 left-4 hidden rounded-xl border bg-white px-3.5 py-2.5 shadow-lg sm:block">
+    <div className="absolute -bottom-5 left-4 hidden rounded-xl border bg-white px-3.5 py-2.5 shadow-lg sm:block anim-float [animation-delay:-3s]">
       <p className="text-xs font-semibold">Real-time collaboration</p>
       <p className="text-[11px] text-muted-foreground">Everyone sees the same canvas.</p>
     </div>
@@ -180,10 +180,7 @@ export const HeroBoard = () => (
 );
 
 export const EditorMock = () => (
-  <div
-    className="overflow-hidden rounded-2xl border bg-card shadow-xl shadow-primary/10"
-    aria-hidden
-  >
+  <div className="overflow-hidden rounded-2xl border bg-card paper" aria-hidden>
     <div className="flex items-center gap-x-2 border-b px-4 py-2.5">
       <span className="flex size-6 items-center justify-center rounded-md bg-primary text-[10px] font-bold text-white">
         S
@@ -205,23 +202,23 @@ export const EditorMock = () => (
         title="Where do people hesitate?"
         tone="lavender"
         rotate={-3}
-        className="absolute left-[18%] top-[10%] w-36"
+        className="absolute left-[18%] top-[10%] w-36 anim-float"
       />
       <Note
         title="Clarify fees"
         tone="periwinkle"
         rotate={2}
-        className="absolute left-[56%] top-[14%] w-28"
+        className="absolute left-[56%] top-[14%] w-28 anim-float [animation-delay:-3s]"
       />
 
-      <div className="absolute left-[44%] top-[40%] flex flex-col items-center rounded-lg border bg-white p-1 shadow-sm">
+      <div className="anim-cursor absolute left-[44%] top-[40%] flex flex-col items-center rounded-lg border bg-white p-1 shadow-sm">
         <span className="size-3 rounded-sm bg-primary/80" />
       </div>
 
       <div className="absolute bottom-[10%] left-[14%] flex items-center gap-x-3">
         <FlowNode caption="Start" label="Checkout" />
         <span className="h-0.5 w-5 bg-primary" />
-        <DiamondNode label="Ready?" />
+        <DiamondNode label="Ready?" className="anim-node" />
         <span className="h-0.5 w-5 bg-primary" />
         <FlowNode caption="Next" label="Payment" />
       </div>
@@ -230,16 +227,13 @@ export const EditorMock = () => (
 );
 
 export const CollabMock = () => (
-  <div
-    className="relative h-[300px] overflow-hidden rounded-2xl border bg-card shadow-xl shadow-primary/10"
-    aria-hidden
-  >
+  <div className="relative h-[300px] overflow-hidden rounded-2xl border bg-card paper" aria-hidden>
     <div className="absolute inset-0 bg-canvas" />
     <Note
       title="Research findings"
       body="Keep context visible."
       rotate={-4}
-      className="absolute left-[10%] top-[12%] w-32"
+      className="anim-node absolute left-[10%] top-[12%] w-32"
     />
     <Note
       title="What to test next"
@@ -247,8 +241,12 @@ export const CollabMock = () => (
       rotate={2}
       className="absolute right-[8%] top-[8%] w-32"
     />
-    <Cursor name="Maya" className="left-[26%] top-[46%]" />
-    <Cursor name="Daniel" tone="rose" className="right-[18%] top-[44%]" />
+    <Cursor name="Maya" className="left-[26%] top-[46%] anim-cursor" />
+    <Cursor
+      name="Daniel"
+      tone="rose"
+      className="right-[18%] top-[44%] anim-cursor [animation-delay:-3s]"
+    />
     <div className="absolute bottom-[22%] left-1/2 -translate-x-1/2 rounded-lg border bg-white px-3 py-1.5 text-[11px] font-medium shadow-md">
       Share the draft
     </div>
@@ -258,27 +256,21 @@ export const CollabMock = () => (
         <Avatar letter="D" className="bg-periwinkle" />
         <Avatar letter="A" className="bg-warm" />
       </span>
-      <span className="text-[10px] text-muted-foreground">3 collaborators</span>
+      <span className="text-[10px] text-muted-foreground">
+        <span className="anim-blink mr-1 inline-block size-1.5 rounded-full bg-emerald-500" />3
+        collaborators
+      </span>
     </div>
   </div>
 );
 
 // --- small thumbnails -------------------------------------------------------
 
-export const SpaceThumb = () => (
-  <div className="relative h-full w-full" aria-hidden>
-    <div className="absolute left-[8%] top-[22%] h-12 w-20 rounded-xl border-2 border-primary bg-white" />
-    <div className="absolute right-[10%] top-[12%] h-16 w-24 rounded-2xl bg-lavender shadow-sm" />
-    <div className="absolute left-[30%] top-[34%] size-12 rounded-full border-2 border-primary bg-lavender/80" />
-    <div className="absolute bottom-[18%] left-[34%] h-0.5 w-24 -rotate-12 bg-primary" />
-  </div>
-);
-
 export const NotesThumb = () => (
   <div className="relative h-full w-full" aria-hidden>
-    <div className="absolute left-[10%] top-[14%] h-16 w-20 -rotate-6 rounded-xl bg-lavender shadow-sm" />
-    <div className="absolute left-[34%] top-[28%] h-16 w-20 rotate-3 rounded-xl bg-periwinkle shadow-sm" />
-    <div className="absolute right-[10%] top-[20%] h-14 w-16 rounded-xl bg-warm shadow-sm" />
+    <div className="absolute left-[10%] top-[14%] h-16 w-20 -rotate-6 rounded-xl bg-lavender shadow-sm anim-float" />
+    <div className="absolute left-[34%] top-[28%] h-16 w-20 rotate-3 rounded-xl bg-periwinkle shadow-sm anim-float [animation-delay:-2s]" />
+    <div className="absolute right-[10%] top-[20%] h-14 w-16 rounded-xl bg-warm shadow-sm anim-float [animation-delay:-4s]" />
   </div>
 );
 
@@ -286,7 +278,7 @@ export const FlowThumb = () => (
   <div className="flex h-full items-center justify-center gap-x-2" aria-hidden>
     <span className="h-9 w-14 rounded-lg border-2 border-primary bg-white" />
     <span className="h-0.5 w-4 bg-primary" />
-    <DiamondNode label="?" />
+    <DiamondNode label="?" className="anim-node" />
     <span className="h-0.5 w-4 bg-primary" />
     <span className="h-9 w-14 rounded-lg border-2 border-primary bg-white" />
   </div>
@@ -294,20 +286,17 @@ export const FlowThumb = () => (
 
 export const PlanThumb = () => (
   <div className="relative h-full w-full" aria-hidden>
-    <div className="absolute left-[10%] top-[18%] h-14 w-28 rounded-xl bg-white p-2.5 shadow-sm">
+    <div className="absolute left-[10%] top-[18%] h-14 w-28 rounded-xl bg-white p-2.5 shadow-sm anim-float">
       <div className="h-1.5 w-1/2 rounded-full bg-primary" />
       <div className="mt-2 h-1 w-4/5 rounded-full bg-primary/20" />
     </div>
-    <div className="absolute right-[12%] top-[28%] h-16 w-14 rounded-xl bg-lavender" />
-    <div className="absolute bottom-[14%] left-[30%] h-1.5 w-28 rounded-full bg-primary/30" />
+    <div className="absolute right-[12%] top-[28%] h-16 w-14 rounded-xl bg-lavender anim-float [animation-delay:-3s]" />
+    <div className="absolute bottom-[14%] left-[30%] h-1.5 w-28 rounded-full bg-primary/30 anim-blink" />
   </div>
 );
 
 export const DashboardMock = () => (
-  <div
-    className="flex h-[300px] overflow-hidden rounded-2xl border bg-card shadow-xl shadow-primary/10"
-    aria-hidden
-  >
+  <div className="flex h-[300px] overflow-hidden rounded-2xl border bg-card paper" aria-hidden>
     <div className="hidden w-[22%] shrink-0 space-y-2 border-r bg-sidebar p-3 sm:block">
       <span className="flex size-6 items-center justify-center rounded-md bg-primary text-[10px] font-bold text-white">
         S
@@ -323,7 +312,7 @@ export const DashboardMock = () => (
         <div className="h-5 w-14 rounded-md bg-primary" />
       </div>
 
-      <div className="mt-3 grid grid-cols-2 gap-2.5">
+      <div className="mt-3 grid grid-cols-2 gap-2.5 anim-tiles">
         <div className="h-24 rounded-xl bg-lavender" />
         <div className="h-24 rounded-xl bg-periwinkle" />
         <div className="h-24 rounded-xl bg-warm" />

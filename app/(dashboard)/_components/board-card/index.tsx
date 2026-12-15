@@ -34,10 +34,10 @@ export const BoardCard = ({ id, title, authorName, createdAt, isFavorite }: Boar
   };
 
   return (
-    <div className="group relative">
+    <div className="tilt group relative">
       <Link
         href={`/board/${id}`}
-        className="block overflow-hidden rounded-2xl border bg-card shadow-xs outline-none transition hover:-translate-y-0.5 hover:shadow-md focus-visible:ring-3 focus-visible:ring-ring/50"
+        className="paper block overflow-hidden border bg-card outline-none transition hover:-translate-y-0.5 focus-visible:ring-3 focus-visible:ring-ring/50"
       >
         <BoardThumbnail id={id} />
 

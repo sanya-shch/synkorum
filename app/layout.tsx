@@ -1,6 +1,6 @@
 import { Suspense } from "react";
 import type { Metadata, Viewport } from "next";
-import { Inter, Geist_Mono } from "next/font/google";
+import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 
 import { TooltipProvider } from "@/components/ui/tooltip";
@@ -9,8 +9,8 @@ import { ModalProvider } from "@/providers/modal-provider";
 import { Loading } from "@/components/auth/loading";
 import { SITE_DESCRIPTION, SITE_NAME, SITE_TITLE, SITE_URL, BRAND_COLOR } from "@/lib/site";
 
-const inter = Inter({
-  variable: "--font-inter",
+const geist = Geist({
+  variable: "--font-geist-sans",
   subsets: ["latin", "cyrillic"],
 });
 
@@ -49,8 +49,8 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={`${inter.variable} ${geistMono.variable} h-full antialiased`}>
-      <body className="min-h-full flex flex-col" suppressHydrationWarning>
+    <html lang="en" className={`${geist.variable} ${geistMono.variable} antialiased`}>
+      <body className="flex min-h-dvh flex-col" suppressHydrationWarning>
         <Suspense fallback={<Loading />}>
           <TooltipProvider delay={100}>
             <Toaster />

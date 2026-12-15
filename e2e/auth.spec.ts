@@ -31,7 +31,7 @@ test.describe("login", () => {
     await page.getByLabel("Password", { exact: true }).fill("definitely-the-wrong-password");
     await page.getByRole("button", { name: "Log in" }).click();
 
-    const wrongPasswordMessage = await page.locator("p.text-red-600").textContent();
+    const wrongPasswordMessage = await page.locator('p[role="alert"]').textContent();
     expect(wrongPasswordMessage).toBeTruthy();
 
     await page.reload();
@@ -39,7 +39,7 @@ test.describe("login", () => {
     await page.getByLabel("Password", { exact: true }).fill("whatever-123");
     await page.getByRole("button", { name: "Log in" }).click();
 
-    const unknownEmailMessage = await page.locator("p.text-red-600").textContent();
+    const unknownEmailMessage = await page.locator('p[role="alert"]').textContent();
     expect(unknownEmailMessage).toBe(wrongPasswordMessage);
   });
 });
@@ -55,7 +55,7 @@ test.describe("register", () => {
       await page.getByLabel("Password", { exact: true }).fill("another-password-123");
       await page.getByRole("button", { name: /create account/i }).click();
 
-      await expect(page.locator("p.text-red-600")).toContainText(/already exists/i);
+      await expect(page.locator('p[role="alert"]')).toContainText(/already exists/i);
     } finally {
       await cleanupSeededUser(user.email);
     }

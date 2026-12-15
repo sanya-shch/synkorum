@@ -49,11 +49,8 @@ export const DashboardSidebar = ({
 
       <OrgSwitcher organizations={organizations} activeOrgId={activeOrgId} className="mt-7" />
 
-      <nav className="mt-8 flex-1 space-y-8 overflow-y-auto">
+      <nav className="mt-8 flex-1 space-y-5 overflow-y-auto">
         <div>
-          <p className="px-3 pb-2 text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">
-            Workspace
-          </p>
           <div className="space-y-1">
             <NavLink
               href={dashboardHref("overview")}
@@ -79,9 +76,6 @@ export const DashboardSidebar = ({
         </div>
 
         <div>
-          <p className="px-3 pb-2 text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">
-            Organization
-          </p>
           <div className="space-y-1">
             <SidebarButton
               label="Members"

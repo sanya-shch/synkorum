@@ -5,6 +5,8 @@ import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useRouter, useSearchParams } from "next/navigation";
 import * as z from "zod";
+import { KeyRound } from "lucide-react";
+import { AuthCard, AuthShell } from "@/components/auth/auth-shell";
 import { NewPasswordSchema } from "@/schemas";
 
 export default function NewPasswordPage() {
@@ -46,32 +48,39 @@ export default function NewPasswordPage() {
   };
 
   return (
-    <div className="mx-auto max-w-sm space-y-4 py-10">
-      <h1 className="text-xl font-semibold">New password</h1>
+    <AuthShell
+      tagline="A shared canvas for better thinking"
+      footer="Secure access to your collaborative workspace"
+    >
+      <AuthCard
+        icon={KeyRound}
+        title="Choose a new password"
+        description="Use 8 or more characters."
+      >
+        <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-3">
+          <input
+            {...form.register("password")}
+            placeholder="New password"
+            type="password"
+            disabled={isPending}
+            className="h-12 w-full rounded-xl border bg-card px-4 outline-none focus-visible:ring-3 focus-visible:ring-ring/50"
+          />
 
-      <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-3">
-        <input
-          {...form.register("password")}
-          placeholder="New password"
-          type="password"
-          disabled={isPending}
-          className="w-full rounded border p-2"
-        />
+          {message && (
+            <p className={message.type === "error" ? "text-red-600" : "text-green-600"}>
+              {message.text}
+            </p>
+          )}
 
-        {message && (
-          <p className={message.type === "error" ? "text-red-600" : "text-green-600"}>
-            {message.text}
-          </p>
-        )}
-
-        <button
-          type="submit"
-          disabled={isPending}
-          className="w-full rounded bg-black p-2 text-white"
-        >
-          Save password
-        </button>
-      </form>
-    </div>
+          <button
+            type="submit"
+            disabled={isPending}
+            className="h-12 w-full cursor-pointer rounded-xl bg-primary font-semibold text-primary-foreground disabled:opacity-60"
+          >
+            Save password
+          </button>
+        </form>
+      </AuthCard>
+    </AuthShell>
   );
 }

@@ -1,3 +1,4 @@
+import { Live } from "./live";
 import { Maximize, ScanEye, Eye, RefreshCw, Share2 } from "lucide-react";
 
 import { SectionHeading } from "./section-heading";
@@ -18,13 +19,12 @@ const Point = ({ icon: Icon, title, text }: { icon: typeof Eye; title: string; t
 export const Product = () => (
   <section id="product" className="scroll-mt-20 border-t py-20 sm:py-24">
     <div className="mx-auto grid max-w-[1200px] items-center gap-12 px-4 sm:px-6 lg:grid-cols-2 lg:gap-16">
-      <EditorMock />
+      <Live className="anim-pan">
+        <EditorMock />
+      </Live>
 
       <div>
-        <SectionHeading
-          eyebrow="The product, up close"
-          title="A workspace that moves at the speed of thought."
-        >
+        <SectionHeading title="A workspace that moves at the speed of thought.">
           <p>
             Create, select, align, and arrange your visual thinking in one shared editor that keeps
             the focus on your canvas.
@@ -52,11 +52,11 @@ export const Collaboration = () => (
   <section id="collaboration" className="scroll-mt-20 bg-lavender py-20 sm:py-24">
     <div className="mx-auto grid max-w-[1200px] items-center gap-12 px-4 sm:px-6 lg:grid-cols-2 lg:gap-16">
       <div>
-        <SectionHeading eyebrow="Made for momentum" title="Better ideas happen together.">
+        <SectionHeading title="Better ideas happen together.">
           <p>Bring your team into the same creative space, wherever everyone is working from.</p>
         </SectionHeading>
 
-        <ul className="mt-8 grid gap-6 sm:grid-cols-3 lg:grid-cols-1 xl:grid-cols-3">
+        <ul className="mt-8 space-y-5">
           {[
             {
               icon: Eye,
@@ -74,16 +74,22 @@ export const Collaboration = () => (
               text: "Invite teammates or share a board with edit or view-only access.",
             },
           ].map(({ icon: Icon, title, text }) => (
-            <li key={title}>
-              <Icon className="size-5 text-primary" />
-              <h3 className="mt-3 font-semibold">{title}</h3>
-              <p className="mt-1 text-sm leading-relaxed text-muted-foreground">{text}</p>
+            <li key={title} className="flex gap-x-4">
+              <span className="flex size-9 shrink-0 items-center justify-center rounded-lg bg-card text-primary">
+                <Icon className="size-4" />
+              </span>
+              <div>
+                <h3 className="font-semibold">{title}</h3>
+                <p className="mt-1 text-sm leading-relaxed text-muted-foreground">{text}</p>
+              </div>
             </li>
           ))}
         </ul>
       </div>
 
-      <CollabMock />
+      <Live>
+        <CollabMock />
+      </Live>
     </div>
   </section>
 );

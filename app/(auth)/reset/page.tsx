@@ -5,6 +5,8 @@ import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import Link from "next/link";
 import * as z from "zod";
+import { Mail } from "lucide-react";
+import { AuthCard, AuthShell } from "@/components/auth/auth-shell";
 import { ResetSchema } from "@/schemas";
 
 export default function ResetPage() {
@@ -30,35 +32,42 @@ export default function ResetPage() {
   };
 
   return (
-    <div className="mx-auto max-w-sm space-y-4 py-10">
-      <h1 className="text-xl font-semibold">Password reset</h1>
+    <AuthShell
+      tagline="A shared canvas for better thinking"
+      footer="Secure access to your collaborative workspace"
+    >
+      <AuthCard
+        icon={Mail}
+        title="Reset your password"
+        description="Enter your email and we will send you a reset link."
+      >
+        <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-3">
+          <input
+            {...form.register("email")}
+            placeholder="Email"
+            type="email"
+            disabled={isPending}
+            className="h-12 w-full rounded-xl border bg-card px-4 outline-none focus-visible:ring-3 focus-visible:ring-ring/50"
+          />
 
-      <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-3">
-        <input
-          {...form.register("email")}
-          placeholder="Email"
-          type="email"
-          disabled={isPending}
-          className="w-full rounded border p-2"
-        />
+          {message && <p className="text-sm">{message}</p>}
 
-        {message && <p className="text-sm">{message}</p>}
+          <button
+            type="submit"
+            disabled={isPending}
+            className="h-12 w-full cursor-pointer rounded-xl bg-primary font-semibold text-primary-foreground disabled:opacity-60"
+          >
+            Send a letter
+          </button>
+        </form>
 
-        <button
-          type="submit"
-          disabled={isPending}
-          className="w-full rounded bg-black p-2 text-white"
-        >
-          Send a letter
-        </button>
-      </form>
-
-      <p className="text-sm text-center text-muted-foreground">
-        Remembered your password?{" "}
-        <Link href="/login" className="font-medium text-black hover:underline">
-          Log in
-        </Link>
-      </p>
-    </div>
+        <p className="mt-6 text-sm text-center text-muted-foreground">
+          Remembered your password?{" "}
+          <Link href="/login" className="font-medium text-primary hover:underline">
+            Log in
+          </Link>
+        </p>
+      </AuthCard>
+    </AuthShell>
   );
 }

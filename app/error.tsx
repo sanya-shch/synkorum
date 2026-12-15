@@ -19,7 +19,7 @@ export default function GlobalError({
   }, [error]);
 
   return (
-    <div className="h-screen flex flex-col items-center justify-center gap-y-4">
+    <div className="min-h-dvh flex flex-col items-center justify-center gap-y-4">
       <h2 className="text-lg font-semibold">Something went wrong</h2>
       <p className="text-sm text-muted-foreground">
         Please try again, or go back to the dashboard.

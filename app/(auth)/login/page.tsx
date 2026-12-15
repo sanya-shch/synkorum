@@ -64,7 +64,6 @@ export default function LoginPage() {
     >
       <AuthCard
         icon={ArrowRight}
-        eyebrow="Welcome back"
         title="Sign in to your workspace"
         description="Pick up where your team left off and keep ideas moving."
       >

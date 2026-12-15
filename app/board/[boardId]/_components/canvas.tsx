@@ -836,7 +836,7 @@ export const Canvas = ({ board, isMember }: CanvasProps) => {
 
   return (
     <main
-      className="relative h-full w-full touch-none overflow-hidden bg-canvas"
+      className="relative h-dvh w-full touch-none overflow-hidden bg-canvas"
       style={{
         backgroundImage: "radial-gradient(circle, rgb(30 31 58 / 0.16) 1px, transparent 1.5px)",
         backgroundSize: `${gridStep(camera.zoom)}px ${gridStep(camera.zoom)}px`,

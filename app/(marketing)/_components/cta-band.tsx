@@ -3,13 +3,9 @@ import Link from "next/link";
 import { PrimaryCta } from "./cta-link";
 
 export const CtaBand = ({ isLoggedIn }: { isLoggedIn: boolean }) => (
-  <section className="bg-primary py-20 text-primary-foreground sm:py-24">
-    <div className="mx-auto flex max-w-[720px] flex-col items-center px-4 text-center sm:px-6">
-      <span className="flex size-12 items-center justify-center rounded-2xl bg-white text-xl font-bold text-primary">
-        S
-      </span>
-
-      <h2 className="mt-7 text-balance text-4xl font-semibold leading-tight tracking-tight sm:text-5xl">
+  <section className="px-4 py-16 sm:px-6">
+    <div className="mx-auto flex max-w-[1200px] flex-col items-center rounded-3xl bg-primary px-6 py-14 text-center text-primary-foreground shadow-[8px_10px_0] shadow-coral/30">
+      <h2 className="max-w-md text-balance text-4xl font-semibold leading-tight tracking-tight sm:text-5xl">
         Your next great idea starts here.
       </h2>
       <p className="mt-5 max-w-md text-lg leading-relaxed text-white/90">

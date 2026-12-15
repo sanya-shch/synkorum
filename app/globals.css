@@ -2,12 +2,6 @@
 @import "tw-animate-css";
 @import "shadcn/tailwind.css";
 
-html,
-body,
-:root {
-  height: 100%;
-}
-
 @custom-variant dark (&:is(.dark *));
 
 @theme inline {
@@ -15,9 +9,10 @@ body,
   --color-periwinkle: var(--periwinkle);
   --color-warm: var(--warm);
   --color-canvas: var(--canvas);
+  --color-coral: var(--coral);
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
   --font-mono: var(--font-geist-mono);
   --font-heading: var(--font-sans);
   --color-sidebar-ring: var(--sidebar-ring);
@@ -61,7 +56,7 @@ body,
 :root {
   /* Synkorum palette: warm paper background, deep-ink text, one indigo accent. */
   --background: #faf9f7;
-  --foreground: #1e1f3a;
+  --foreground: #19181f;
   --card: #ffffff;
   --card-foreground: #1e1f3a;
   --popover: #ffffff;
@@ -98,6 +93,8 @@ body,
   --periwinkle: #dce6fd;
   --warm: #f4f3ef;
   --canvas: #f8f7f4;
+  --coral: #e07a5f;
+  --paper-shadow: rgb(85 72 232 / 0.08);
 }
 
 .dark {
@@ -137,6 +134,8 @@ body,
   --periwinkle: #1f2a4d;
   --warm: #232334;
   --canvas: #181826;
+  --coral: #c9674e;
+  --paper-shadow: rgb(124 114 242 / 0.18);
 }
 
 @layer base {
@@ -153,5 +152,112 @@ body,
     html {
       scroll-behavior: smooth;
     }
+  }
+}
+
+/* Organic layer: paper grain, hand-placed cards, offset shadows. Unlayered on purpose. */
+body,
+main > section,
+aside,
+footer {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .38 0 0 0 0 .3 0 0 0 .09 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+:is(button, a, [data-slot="button"]).bg-primary:not(:focus-visible) {
+  box-shadow: 3px 4px 0 var(--coral);
+}
+
+.paper,
+article,
+[data-slot="dialog-content"],
+[data-slot="alert-dialog-content"],
+[data-slot="dropdown-menu-content"] {
+  border-radius: 22px 18px 25px 17px;
+  box-shadow: 5px 6px 0 var(--paper-shadow);
+}
+
+/* `rotate` and margins don't clash with the transform utilities used for hover and dialogs. */
+@media (min-width: 768px) {
+  :is(article, .tilt):nth-child(odd) {
+    rotate: -0.35deg;
+  }
+  :is(article, .tilt):nth-child(even) {
+    rotate: 0.45deg;
+    margin-top: 6px;
+  }
+  .tilt:nth-child(3n) {
+    rotate: 0.15deg;
+    margin-top: 2px;
+  }
+}
+
+/* Landing motion. Loops run only inside an on-screen <Live>. */
+@media (prefers-reduced-motion: no-preference) {
+  .anim-cursor {
+    animation: cursor 6s ease-in-out infinite paused;
+  }
+  .anim-node {
+    animation: node 6s ease-in-out infinite paused;
+  }
+  .anim-blink {
+    animation: blink 2s ease-in-out infinite paused;
+  }
+  .anim-pan > * {
+    animation: pan 14s ease-in-out infinite paused;
+  }
+  [data-live] :is(.anim-cursor, .anim-node, .anim-blink),
+  [data-live].anim-pan > * {
+    animation-play-state: running;
+  }
+  .anim-float {
+    animation: float 6s ease-in-out infinite paused;
+  }
+  [data-live] .anim-float {
+    animation-play-state: running;
+  }
+  [data-seen] .anim-tiles > * {
+    animation: rise 0.6s ease-out both;
+  }
+  [data-seen] .anim-tiles > :nth-child(2) {
+    animation-delay: 0.12s;
+  }
+  [data-seen] .anim-tiles > :nth-child(3) {
+    animation-delay: 0.24s;
+  }
+  [data-seen] .anim-tiles > :nth-child(4) {
+    animation-delay: 0.36s;
+  }
+}
+@keyframes cursor {
+  50% {
+    translate: 18px -10px;
+  }
+}
+@keyframes node {
+  35%,
+  65% {
+    outline: 2px solid var(--primary);
+    outline-offset: 4px;
+  }
+}
+@keyframes blink {
+  50% {
+    opacity: 0.3;
+  }
+}
+@keyframes pan {
+  50% {
+    scale: 1.025;
+  }
+}
+@keyframes rise {
+  from {
+    opacity: 0;
+    translate: 0 16px;
+  }
+}
+@keyframes float {
+  50% {
+    translate: 0 -6px;
   }
 }

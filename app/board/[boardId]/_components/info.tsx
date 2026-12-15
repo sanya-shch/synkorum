@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { ArrowLeft, ChevronRight, MoreHorizontal, UserPlus } from "lucide-react";
+import { ArrowLeft, Settings, UserPlus } from "lucide-react";
 
 import { Actions } from "@/components/board-actions";
 import { Hint } from "@/components/hint";
@@ -44,23 +44,7 @@ export const Info = ({ board, isMember }: InfoProps) => {
           </Link>
         </Hint>
 
-        <div className="hidden h-8 w-px bg-border md:block" />
-
         <LogoMark className="hidden size-9 md:inline-flex" />
-
-        {board.organizationName && (
-          <nav aria-label="Breadcrumb" className="hidden items-center gap-x-2 text-sm lg:flex">
-            <span className="max-w-[160px] truncate text-muted-foreground">
-              {board.organizationName}
-            </span>
-            <ChevronRight className="size-3.5 text-muted-foreground" />
-            <Link href="/dashboard?view=all" className="font-medium hover:text-primary">
-              Boards
-            </Link>
-          </nav>
-        )}
-
-        <div className="hidden h-8 w-px bg-border lg:block" />
 
         <div className="min-w-0 leading-tight">
           {isMember ? (
@@ -107,7 +91,7 @@ export const Info = ({ board, isMember }: InfoProps) => {
                 aria-label="Board menu"
                 className="size-10 cursor-pointer rounded-xl bg-white shadow-xs"
               >
-                <MoreHorizontal />
+                <Settings />
               </Button>
             </Actions>
           </>

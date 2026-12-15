@@ -21,7 +21,7 @@ export const SiteHeader = ({ isLoggedIn }: { isLoggedIn: boolean }) => (
         <span className="text-lg font-semibold tracking-tight">Synkorum</span>
       </Link>
 
-      <nav aria-label="Sections" className="hidden items-center gap-x-8 md:flex">
+      <nav aria-label="Sections" className="ml-10 mr-auto hidden items-center gap-x-6 md:flex">
         {NAV_LINKS.map((link) => (
           <a
             key={link.href}
